@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manav Garg, blockchain engineer</title>
+<meta name="description" content="Manav Garg builds tokenized securities (ERC-3643), DeFi vaults with $25M+ TVL, and seedless and gasless wallets, plus the backends that run them. Five years of production smart contracts.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://manhashed.in/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://manhashed.in/">
+<meta property="og:title" content="Manav Garg, blockchain engineer">
+<meta property="og:description" content="Tokenized securities, DeFi vaults and wallets, from contracts and audits to APIs and cloud.">
+<meta property="og:image" content="https://manhashed.in/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@manhashed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Manav Garg","url":"https://manhashed.in/","jobTitle":"Lead Blockchain & Backend Engineer","worksFor":{"@type":"Organization","name":"Cairros Capital"},"email":"mailto:manavgarg650@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"knowsAbout":["Solidity","ERC-3643","ERC-4626","ERC-4337","Tokenization","DeFi","Smart contract security","NestJS","AWS"],"sameAs":["https://github.com/manhashed","https://linkedin.com/in/manhashed","https://x.com/manhashed","https://t.me/manhashed"]}
+</script>
+<style>
+:root{
+  --paper:light-dark(#f3f4f0,#11151b);
+  --card:light-dark(#fafbf8,#161b22);
+  --ink:light-dark(#14171d,#e6e9e2);
+  --muted:light-dark(#4f5562,#a3a9b4);
+  --rule:light-dark(#d3d6ce,#2b323c);
+  --ok:light-dark(#0b6b45,#71cba1);
+  --hex:light-dark(#87500a,#e3ad62);
+  --sans:"Schibsted Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ok)}
+:focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+
+header.bar{border-bottom:1px solid var(--rule)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.id{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.id svg{width:22px;height:22px}
+nav ul{list-style:none;display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);padding:12px 0;display:inline-block}
+nav a:hover{color:var(--ink)}
+@media (max-width:720px){nav{display:none}}
+
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+h1{font-size:clamp(44px,7vw,82px);line-height:.98;font-weight:800;letter-spacing:-.025em}
+.lede{font-size:20px;line-height:1.5;margin-top:22px;max-width:34ch;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.btn:hover{border-color:var(--ok)}
+
+.pre{font:400 14px/1.75 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;overflow-x:auto}
+.pre .fence{color:var(--muted)}
+.pre dl{display:grid;grid-template-columns:max-content 1fr;column-gap:12px}
+.pre dt{color:var(--muted)}
+.pre dt::after{content:":"}
+.pre dd{color:var(--hex);overflow-wrap:anywhere}
+.pre dd a{color:var(--hex)}
+.pre dd.ok{color:var(--ok)}
+.pre dd.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
+.pre-note{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding:44px 0}}
+@media (max-width:420px){.pre{font-size:12.5px;padding:14px}}
+
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:220px 1fr;gap:32px}
+@media (max-width:880px){.sec{grid-template-columns:1fr;gap:18px}section{padding:48px 0}}
+h2{font-size:28px;line-height:1.15;font-weight:750;letter-spacing:-.01em}
+.sec-intro{color:var(--muted);font-size:15px;margin-top:8px;max-width:26ch}
+
+.shipped{list-style:none;display:grid;gap:0}
+.shipped li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--rule)}
+.shipped li:first-child{border-top:0;padding-top:0}
+.shipped li>b{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.shipped p{max-width:62ch}
+@media (max-width:560px){.shipped li{grid-template-columns:1fr;gap:4px}}
+
+.role{padding:26px 0;border-top:1px solid var(--rule)}
+.role:first-child{border-top:0;padding-top:0}
+.role-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.role h3{font-size:20px;font-weight:700;line-height:1.3}
+.role h3 span{font-weight:400;color:var(--muted)}
+.when{font-size:14px;color:var(--muted);white-space:nowrap}
+.role .what{color:var(--muted);font-size:15px;margin-top:2px}
+.role ul{margin:12px 0 0 0;padding-left:18px;max-width:70ch}
+.role li{margin:6px 0}
+.role li::marker{color:var(--ok)}
+.stack{font-size:14px;color:var(--muted);margin-top:12px}
+.stack b{color:var(--ink);font-weight:600}
+
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.repos{grid-template-columns:1fr}}
+.repo{display:block;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px;text-decoration:none}
+.repo:hover{border-color:var(--ok);color:inherit}
+.repo .path{font:500 14px/1.4 var(--mono);color:var(--hex)}
+.repo h3{font-size:18px;margin:8px 0 6px;font-weight:700}
+.repo p{font-size:15px;color:var(--muted)}
+.repo .lang{font-size:13px;margin-top:12px;color:var(--muted)}
+.repo.nolink .path{color:var(--muted)}
+
+.audits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.audits{grid-template-columns:1fr}}
+.audit{border-top:3px solid var(--ok);padding-top:14px}
+.audit h3{font-size:17px;font-weight:700}
+.audit p{font-size:15px;color:var(--muted);margin-top:6px}
+.tools{margin-top:24px;font-size:15px;color:var(--muted);max-width:70ch}
+
+.skills{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;font-size:15.5px}
+.skills dt{font-weight:650}
+.skills dd{color:var(--muted)}
+@media (max-width:560px){.skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:12px}}
+
+.contact h2{font-size:clamp(30px,4.5vw,46px);line-height:1.05;max-width:18ch}
+.contact p{margin-top:14px;max-width:52ch;color:var(--muted)}
+.mailrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.addr{font:500 17px var(--mono);color:var(--hex);padding:10px 0;margin-right:6px}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px}
+.links a{display:inline-block;padding:10px 0;font-weight:600}
+#copied{font-size:14px;color:var(--ok);min-height:1.4em;margin-top:8px}
+
+footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar"><div class="wrap">
+  <a class="id" href="#top" aria-label="Manav Garg, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M7.5 9.5 12 12l4.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    Manav Garg
+  </a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Manav Garg</h1>
+    <p class="lede">I build tokenized securities, DeFi vaults and wallets, and the backends that run them. Five years of smart contracts in production, from the first line of Solidity to the audit report and the cloud.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:manavgarg650@gmail.com">Email me</a>
+      <a class="btn" href="manav-garg-resume.pdf" download>Download résumé (PDF)</a>
+      <a class="btn" href="https://github.com/manhashed" rel="me">GitHub</a>
+    </div>
+  </div>
+  <div>
+    <div class="pre" role="group" aria-label="Summary, written like an Ethereum Improvement Proposal header">
+      <div class="fence" aria-hidden="true">---</div>
+      <dl>
+        <dt>title</dt><dd>Blockchain engineer for tokenization, vaults and wallets</dd>
+        <dt>author</dt><dd>Manav Garg (<a href="https://x.com/manhashed" rel="me">@manhashed</a>)</dd>
+        <dt>discussions-to</dt><dd><a href="mailto:manavgarg650@gmail.com">manavgarg650@gmail.com</a></dd>
+        <dt>status</dt><dd class="ok">Lead engineer, Cairros Capital (Issuant)</dd>
+        <dt>category</dt><dd>ERC-3643, ERC-4626, ERC-4337</dd>
+        <dt>chains</dt><dd>Ethereum, Base, Polygon, Hyperliquid</dd>
+        <dt>requires</dt><dd>Solidity, Foundry, NestJS, AWS</dd>
+        <dt>created</dt><dd>2021-01</dd>
+      </dl>
+      <div class="fence" aria-hidden="true">---</div>
+    </div>
+    <p class="pre-note">Delhi, India. Working remotely with teams in the US, Europe and Asia.</p>
+  </div>
+</div></div>
+
+<section id="shipped" aria-labelledby="h-shipped"><div class="wrap sec">
+  <div><h2 id="h-shipped">Shipped</h2><p class="sec-intro">Results from work that is live on mainnet.</p></div>
+  <ul class="shipped">
+    <li><b>1,700+ commits</b><p><b>Issuant OS.</b> Lead engineer of a platform for issuing tokenized securities: ERC-3643 contracts and a NestJS backend covering deal structuring, investor verification, on-chain issuance and reconciliation.</p></li>
+    <li><b>$25M+ TVL</b><p>Multi-chain ERC-4626 vaults with AI-driven rebalancing across Ethereum, Base and Hyperliquid (HyperEVM and HyperCore).</p></li>
+    <li><b>$8.5M raised</b><p>Tokenomics, vesting and multi-chain distribution for the $TMAI token, bought by more than 3,000 investors.</p></li>
+    <li><b>36 of 36 fixed</b><p>Every CertiK finding on the CalmSync contract suite, plus BrainID, a seedless EVM wallet that records every access on Base.</p></li>
+    <li><b>50+ protocols</b><p>Technical due diligence for institutional investors. No critical issue reached production on any launch I audited.</p></li>
+  </ul>
+</div></section>
+
+<section id="experience" aria-labelledby="h-exp"><div class="wrap sec">
+  <div><h2 id="h-exp">Experience</h2><p class="sec-intro">Most recent first.</p></div>
+  <div>
+    <article class="role">
+      <div class="role-head"><h3>Cairros Capital (Issuant) <span>Lead Blockchain &amp; Backend Engineer</span></h3><span class="when">Aug 2026 – now</span></div>
+      <p class="what">An operating system for compliant offerings: real estate, company equity, funds and SPVs, private debt.</p>
+      <ul>
+        <li>Designed the ERC-3643 contract system on T-REX 4.1.6 and ONCHAINID, with per-issuer role managers, upgrade gates, timelocks and per-tranche offering managers. Deployed on Base.</li>
+        <li>Built a schema-driven deal engine: each offering is a governed JSON document whose hash is written on-chain, and a reconciliation job checks that deployed state matches what was approved.</li>
+        <li>Built the NestJS monorepo on AWS ECS Fargate with MongoDB Atlas, Auth0 and Persona KYC, signing keys in AWS KMS, BitGo custody and Terraform infrastructure.</li>
+        <li>Shipped OpenAPI issuer, investor and platform APIs, and opt-in recovery of stolen wallets approved by a 2-of-3 Safe.</li>
+      </ul>
+    </article>
+    <article class="role">
+      <div class="role-head"><h3>Brainwave Science &amp; Basil Health <span>Blockchain Expert &amp; Developer</span></h3><span class="when">Mar 2026 – now</span></div>
+      <ul>
+        <li>Took two token ecosystems to Polygon mainnet: BWS, a 1B-supply ERC-20 with gasless approvals and a US-transfer restriction, and an ERC-3643 equity token for 10% of Basil Health held through a BVI SPV.</li>
+        <li>Built the CalmSync stack (compliance, 10+ vesting pools, a spending router, EIP-712 rewards with Chainlink Automation, NFTs and timelocked governance) and fixed every CertiK finding.</li>
+        <li>Built BrainID, a browser-extension wallet with no seed phrase that logs every access on-chain, and a MetaMask fork that signs in with it. Prototyped ERC-4337 smart accounts with guardian recovery.</li>
+      </ul>
+    </article>
+    <article class="role">
+      <div class="role-head"><h3>Token Metrics <span>Web3 Tech Lead</span></h3><span class="when">Apr 2025 – Feb 2026</span></div>
+      <ul>
+        <li>Led Web3 architecture and a small team for the $TMAI token and AI indices, connecting off-chain AI signals to on-chain execution.</li>
+        <li>Built multi-chain ERC-4626 vaults holding $25M+, including Alpha Vaults on Hyperliquid, and AI indices across seven chains covering 6,000+ assets.</li>
+        <li>Integrated LiFi cross-chain swaps, Privy embedded wallets, ERC-4337 wallets with ERC-6492 signatures, and a Merkl campaign that paid out 38M+ $TMAI.</li>
+      </ul>
+    </article>
+    <article class="role">
+      <div class="role-head"><h3>Token Metrics <span>Senior Blockchain Engineer</span></h3><span class="when">Jan 2023 – Mar 2025</span></div>
+      <ul>
+        <li>Led DeFi engineering through the Astra DAO acquisition, and relaunched the indices within weeks of a 2022 key compromise; they grew back to $10M+ TVL.</li>
+        <li>Designed $TMAI staking with veTMAI governance and revenue sharing, and a DAO launchpad that hosted $6.5M in sales.</li>
+        <li>Also ran technical due diligence for Token Metrics Ventures on 50+ projects, supporting deals including zkPass, Exabits and Peaq.</li>
+      </ul>
+    </article>
+    <article class="role">
+      <div class="role-head"><h3>Antier Solutions <span>Senior Blockchain Engineer</span></h3><span class="when">Nov 2022 – Jan 2023</span></div>
+      <ul><li>ERC-3643 security-token frameworks with KYC/AML hooks and modular compliance, plus vesting, staking and liquidity systems.</li></ul>
+    </article>
+    <article class="role">
+      <div class="role-head"><h3>Prodigal AI Technologies <span>COO &amp; AI/Blockchain Developer</span></h3><span class="when">Jan 2021 – Nov 2022</span></div>
+      <ul><li>Led product and engineering. Built AMM and NFT-vesting contracts, analytics pipelines, and Monte Carlo tokenomics simulations for Credmark and DefiEdge.</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="projects" aria-labelledby="h-proj"><div class="wrap sec">
+  <div><h2 id="h-proj">Projects</h2><p class="sec-intro">Code you can read on GitHub.</p></div>
+  <div class="repos">
+    <a class="repo" href="https://github.com/manhashed/alpha-vaults">
+      <div class="path">manhashed/alpha-vaults</div>
+      <h3>Alpha Vaults</h3>
+      <p>An ERC-4626 index vault on Hyperliquid with a fixed-composition strategy registry, epoch settlement and keeper-driven HyperCore deployment.</p>
+      <div class="lang">Solidity, TypeScript</div>
+    </a>
+    <a class="repo" href="https://github.com/manhashed/polymarket-maker">
+      <div class="path">manhashed/polymarket-maker</div>
+      <h3>Polymarket market maker</h3>
+      <p>An event-driven bot for BTC 5-minute markets. It prices with a log-normal fair-value model, rotates markets and enforces position, loss and notional limits.</p>
+      <div class="lang">TypeScript</div>
+    </a>
+    <a class="repo" href="https://github.com/manhashed/hyperliquidvault">
+      <div class="path">manhashed/hyperliquidvault</div>
+      <h3>Hyperliquid vault tooling</h3>
+      <p>Tooling around vaults on Hyperliquid's HyperEVM and HyperCore.</p>
+      <div class="lang">TypeScript</div>
+    </a>
+    <a class="repo" href="https://github.com/manhashed/6492">
+      <div class="path">manhashed/6492</div>
+      <h3>ERC-6492 signature validator</h3>
+      <p>Checks signatures from smart wallets that are not deployed yet, using CREATE2 factories, so users can sign before they pay gas.</p>
+      <div class="lang">Solidity, TypeScript</div>
+    </a>
+  </div>
+</div></section>
+
+<section id="security" aria-labelledby="h-sec"><div class="wrap sec">
+  <div><h2 id="h-sec">Security</h2><p class="sec-intro">Audits I have taken to a clean close.</p></div>
+  <div>
+    <div class="audits">
+      <div class="audit"><h3>CertiK</h3><p>All 36 findings fixed on CalmSync: snapshot-voting checkpoints, sender KYC enforcement, router allowlists and EIP-712 spend signatures.</p></div>
+      <div class="audit"><h3>Hacken and QuillAudits</h3><p>50+ findings resolved before mainnet across Token Metrics vaults, staking and launchpad contracts.</p></div>
+      <div class="audit"><h3>Immunefi</h3><p>Ran the bug bounty programme for Token Metrics contracts after launch.</p></div>
+    </div>
+    <p class="tools">Testing with Foundry invariant and fuzz runs, Slither, Echidna, Mythril and Woke. Monitoring with Tenderly, Forta and Hypernative.</p>
+  </div>
+</div></section>
+
+<section id="skills" aria-labelledby="h-skills"><div class="wrap sec">
+  <div><h2 id="h-skills">Toolchain</h2></div>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Solidity, Python, TypeScript, JavaScript, Rust</dd>
+    <dt>Contracts</dt><dd>Foundry, Hardhat, OpenZeppelin v5, Viem, Ethers.js</dd>
+    <dt>Standards</dt><dd>ERC-3643 and ONCHAINID, ERC-4626, ERC-4337, ERC-6492, EIP-712, EIP-2612, ERC-8004, ERC-721 and 1155</dd>
+    <dt>RWA and compliance</dt><dd>Reg D and Reg S structures, SPV issuance, identity registries, Persona KYC, transfer rules, forced transfer and recovery</dd>
+    <dt>Backend and cloud</dt><dd>NestJS, Node.js, MongoDB Atlas, Auth0, AWS (ECS Fargate, KMS, Lambda), Terraform, Docker, Kubernetes</dd>
+    <dt>Wallets and infra</dt><dd>Safe, BitGo, Fireblocks, Turnkey, Privy, Circle Modular Wallets, Chainlink Automation, Axelar, LiFi, The Graph</dd>
+    <dt>Education</dt><dd>B.E. Computer Science (AI and ML), Chandigarh University. Web3 Degree, Alchemy University (2022)</dd>
+  </dl>
+</div></section>
+
+<section id="contact" class="contact" aria-labelledby="h-contact"><div class="wrap">
+  <h2 id="h-contact">Building something on-chain? Let's talk.</h2>
+  <p>I'm happy to hear about engineering roles, protocol and tokenization work, and audits that need fixing. Email is the quickest way to reach me.</p>
+  <div class="mailrow">
+    <span class="addr" id="mail">manavgarg650@gmail.com</span>
+    <a class="btn primary" href="mailto:manavgarg650@gmail.com">Email me</a>
+    <button class="btn" type="button" id="copy">Copy address</button>
+  </div>
+  <p id="copied" role="status" aria-live="polite"></p>
+  <ul class="links">
+    <li><a href="https://github.com/manhashed" rel="me">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/manhashed" rel="me">LinkedIn</a></li>
+    <li><a href="https://x.com/manhashed" rel="me">X</a></li>
+    <li><a href="https://t.me/manhashed" rel="me">Telegram</a></li>
+    <li><a href="manav-garg-resume.pdf" download>Résumé (PDF)</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Manav Garg</span>
+  <span>No cookies, no tracking.</span>
+</div></footer>
+
+<script>
+const btn=document.getElementById('copy'),note=document.getElementById('copied'),mail=document.getElementById('mail');
+btn.addEventListener('click',async()=>{
+  const t=mail.textContent.trim();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch{}
+  if(!ok){try{const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');if(ok)s.removeAllRanges()}catch{}}
+  note.textContent=ok?'Copied to your clipboard.':'The address is selected. Press Ctrl+C or ⌘C to copy it.';
+});
+</script>
+</body>
+</html>
