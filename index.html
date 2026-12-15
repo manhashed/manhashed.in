@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manav Garg, blockchain engineer</title>
 <meta name="description" content="Manav Garg builds tokenized securities (ERC-3643), DeFi vaults with $25M+ TVL, and seedless and gasless wallets, plus the backends that run them. Five years of production smart contracts.">
@@ -34,6 +35,7 @@
   --mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light dark;
 }
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -45,13 +47,17 @@ a:hover{color:var(--ok)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
 
 header.bar{border-bottom:1px solid var(--rule)}
-header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+header.bar nav{margin-left:auto}
 .id{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .id svg{width:22px;height:22px}
 nav ul{list-style:none;display:flex;gap:22px;font-size:15px}
 nav a{text-decoration:none;color:var(--muted);padding:12px 0;display:inline-block}
 nav a:hover{color:var(--ink)}
-@media (max-width:720px){nav{display:none}}
+@media (max-width:720px){nav{display:none}.theme{margin-left:auto}}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;background:none;border:1px solid var(--rule);border-radius:3px;color:var(--muted);cursor:pointer}.theme svg{width:19px;height:19px}.theme:hover{color:var(--ink);border-color:var(--ink)}
+.theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+
 
 .hero{padding:64px 0 56px;border-bottom:1px solid var(--rule)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
@@ -150,6 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li><a href="#security">Security</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div></header>
 
 <main id="main">
@@ -328,6 +335,13 @@ btn.addEventListener('click',async()=>{
   if(!ok){try{const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');if(ok)s.removeAllRanges()}catch{}}
   note.textContent=ok?'Copied to your clipboard.':'The address is selected. Press Ctrl+C or ⌘C to copy it.';
 });
+</script>
+<script>
+(()=>{const tb=document.getElementById('theme'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>root.dataset.theme||(dark.matches?'dark':'light');
+const label=()=>{const l=cur()==='dark'?'Switch to light theme':'Switch to dark theme';tb.setAttribute('aria-label',l);tb.title=l};
+label();dark.addEventListener('change',label);
+tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch{}label()})})();
 </script>
 </body>
 </html>
