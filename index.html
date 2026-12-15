@@ -5,7 +5,7 @@
 <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manav Garg, blockchain engineer</title>
-<meta name="description" content="Manav Garg builds tokenized securities (ERC-3643), DeFi vaults with $25M+ TVL, and seedless and gasless wallets, plus the backends that run them. Five years of production smart contracts.">
+<meta name="description" content="Manav Garg builds tokenized securities (ERC-3643), DeFi vaults with $25M+ TVL, and seedless and gasless wallets, plus the backends that run them. Nearly six years of smart contracts in production.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://manhashed.in/">
 <meta property="og:type" content="profile">
@@ -13,14 +13,20 @@
 <meta property="og:title" content="Manav Garg, blockchain engineer">
 <meta property="og:description" content="Tokenized securities, DeFi vaults and wallets, from contracts and audits to APIs and cloud.">
 <meta property="og:image" content="https://manhashed.in/og.png">
+<meta property="og:site_name" content="Manav Garg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manav Garg, blockchain engineer">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Manav Garg">
 <meta name="twitter:site" content="@manhashed">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Manav Garg","url":"https://manhashed.in/","jobTitle":"Lead Blockchain & Backend Engineer","worksFor":{"@type":"Organization","name":"Cairros Capital"},"email":"mailto:manavgarg650@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"knowsAbout":["Solidity","ERC-3643","ERC-4626","ERC-4337","Tokenization","DeFi","Smart contract security","NestJS","AWS"],"sameAs":["https://github.com/manhashed","https://linkedin.com/in/manhashed","https://x.com/manhashed","https://t.me/manhashed"]}
+{"@context":"https://schema.org","@type":"Person","name":"Manav Garg","url":"https://manhashed.in/","jobTitle":"Lead Blockchain & Backend Engineer","worksFor":{"@type":"Organization","name":"Cairros Capital"},"email":"mailto:manavgarg650@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"knowsAbout":["Solidity","ERC-3643","ERC-4626","ERC-4337","Tokenization","Real-world assets","DeFi","Smart contract security","Account abstraction","NestJS","AWS","Terraform"],"sameAs":["https://github.com/manhashed","https://linkedin.com/in/manhashed","https://x.com/manhashed","https://t.me/manhashed"],"description":"Blockchain engineer who builds tokenized securities, DeFi vaults and wallets, and the backends that run them.","alumniOf":{"@type":"CollegeOrUniversity","name":"Chandigarh University"},"mainEntityOfPage":"https://manhashed.in/"}
 </script>
 <style>
 :root{
@@ -163,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero" id="top"><div class="wrap">
   <div>
     <h1>Manav Garg</h1>
-    <p class="lede">I build tokenized securities, DeFi vaults and wallets, and the backends that run them. Five years of smart contracts in production, from the first line of Solidity to the audit report and the cloud.</p>
+    <p class="lede">I build tokenized securities, DeFi vaults and wallets, and the backends that run them. Nearly six years of smart contracts in production, from the first line of Solidity to the audit report and the cloud.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:manavgarg650@gmail.com">Email me</a>
       <a class="btn" href="manav-garg-resume.pdf" download>Download résumé (PDF)</a>
@@ -195,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li><b>1,700+ commits</b><p><b>Issuant OS.</b> Lead engineer of a platform for issuing tokenized securities: ERC-3643 contracts and a NestJS backend covering deal structuring, investor verification, on-chain issuance and reconciliation.</p></li>
     <li><b>$25M+ TVL</b><p>Multi-chain ERC-4626 vaults with AI-driven rebalancing across Ethereum, Base and Hyperliquid (HyperEVM and HyperCore).</p></li>
     <li><b>$8.5M raised</b><p>Tokenomics, vesting and multi-chain distribution for the $TMAI token, bought by more than 3,000 investors.</p></li>
-    <li><b>36 of 36 fixed</b><p>Every CertiK finding on the CalmSync contract suite, plus BrainID, a seedless EVM wallet that records every access on Base.</p></li>
+    <li><b>36 of 36 fixed</b><p>Every finding from CertiK's audit of the CalmSync contract suite, fixed and closed.</p></li>
     <li><b>50+ protocols</b><p>Technical due diligence for institutional investors. No critical issue reached production on any launch I audited.</p></li>
   </ul>
 </div></section>
@@ -209,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul>
         <li>Designed the ERC-3643 contract system on T-REX 4.1.6 and ONCHAINID, with per-issuer role managers, upgrade gates, timelocks and per-tranche offering managers. Deployed on Base.</li>
         <li>Built a schema-driven deal engine: each offering is a governed JSON document whose hash is written on-chain, and a reconciliation job checks that deployed state matches what was approved.</li>
-        <li>Built the NestJS monorepo on AWS ECS Fargate with MongoDB Atlas, Auth0 and Persona KYC, signing keys in AWS KMS, BitGo custody and Terraform infrastructure.</li>
+        <li>Built the whole backend and the Issuant Terminal: a NestJS monorepo on AWS ECS Fargate with MongoDB Atlas, Auth0 and Persona KYC, signing keys in AWS KMS, BitGo custody and Terraform infrastructure.</li>
         <li>Shipped OpenAPI issuer, investor and platform APIs, and opt-in recovery of stolen wallets approved by a 2-of-3 Safe.</li>
       </ul>
     </article>
@@ -234,12 +240,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul>
         <li>Led DeFi engineering through the Astra DAO acquisition, and relaunched the indices within weeks of a 2022 key compromise; they grew back to $10M+ TVL.</li>
         <li>Designed $TMAI staking with veTMAI governance and revenue sharing, and a DAO launchpad that hosted $6.5M in sales.</li>
-        <li>Also ran technical due diligence for Token Metrics Ventures on 50+ projects, supporting deals including zkPass, Exabits and Peaq.</li>
+        <li>Ran technical due diligence for Token Metrics Ventures on 50+ projects, supporting deals including zkPass, Exabits and Peaq.</li>
       </ul>
     </article>
     <article class="role">
       <div class="role-head"><h3>Antier Solutions <span>Senior Blockchain Engineer</span></h3><span class="when">Nov 2022 – Jan 2023</span></div>
-      <ul><li>ERC-3643 security-token frameworks with KYC/AML hooks and modular compliance, plus vesting, staking and liquidity systems.</li></ul>
+      <ul><li>Built ERC-3643 security-token frameworks with KYC/AML hooks and modular compliance, plus vesting, staking and liquidity systems.</li></ul>
     </article>
     <article class="role">
       <div class="role-head"><h3>Prodigal AI Technologies <span>COO &amp; AI/Blockchain Developer</span></h3><span class="when">Jan 2021 – Nov 2022</span></div>
