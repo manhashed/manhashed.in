@@ -146,6 +146,39 @@ h2{font-size:28px;line-height:1.15;font-weight:750;letter-spacing:-.01em}
 
 footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- interactions ---------- */
+header.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav ul{position:relative;gap:4px}
+nav a{padding:8px 10px;border-radius:3px;position:relative;z-index:1;transition:color .2s}
+nav a.on{color:var(--ink)}
+nav .pill{position:absolute;left:0;top:0;height:0;width:0;border-radius:3px;background:light-dark(#e6e8e1,#1c232c);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.3,1.35,.5,1),width .4s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;background:none;border:1px solid var(--rule);border-radius:3px;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+@media (max-width:720px){
+  .theme{margin-left:0}
+  .menu-btn{display:inline-flex;margin-left:auto}
+  header.bar.open nav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px 24px 16px;animation:fromorigin .34s cubic-bezier(.2,.9,.3,1)}
+  header.bar.open nav ul{flex-direction:column;gap:0}
+  header.bar.open nav a{display:block;padding:14px 0;font-size:17px;color:var(--ink);border-top:1px solid var(--rule);border-radius:0}
+  header.bar.open nav li:first-child a{border-top:0}
+  nav .pill{display:none}
+}
+@keyframes fromorigin{from{clip-path:circle(0 at var(--ox,80%) 0);opacity:.6}to{clip-path:circle(150% at var(--ox,80%) 0);opacity:1}}
+.theme.squash svg{animation:squash .42s cubic-bezier(.3,1.4,.5,1)}
+@keyframes squash{0%{transform:scale(1)}30%{transform:scale(1.3,.62) rotate(-25deg)}65%{transform:scale(.9,1.12) rotate(8deg)}100%{transform:none}}
+.theme:active svg{transform:scale(1.15,.8)}
+.mag{will-change:transform}
+.repo{will-change:transform}
+.btn.prog{position:relative;color:transparent!important;overflow:hidden}
+.btn.prog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ok);animation:fill .5s ease-out forwards}
+@keyframes fill{to{width:100%}}
+.btn.done{animation:pop .3s ease-out}
+@keyframes pop{40%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){
+  nav .pill{transition:opacity .2s}
+  header.bar.open nav,.theme.squash svg,.btn.done{animation:none}
+  .btn.prog::before{animation-duration:.01s}
+}
 </style>
 </head>
 <body>
@@ -156,12 +189,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M7.5 9.5 12 12l4.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
     Manav Garg
   </a>
-  <nav aria-label="Sections"><ul>
+  <nav aria-label="Sections" id="sections"><ul>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#security">Security</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
+  <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="sections">Menu</button>
   <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div></header>
 
@@ -171,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h1>Manav Garg</h1>
     <p class="lede">I build tokenized securities, DeFi vaults and wallets, and the backends that run them. Nearly six years of smart contracts in production, from the first line of Solidity to the audit report and the cloud.</p>
     <div class="actions">
-      <a class="btn primary" href="mailto:manavgarg650@gmail.com">Email me</a>
+      <a class="btn primary mag" href="mailto:manavgarg650@gmail.com">Email me</a>
       <a class="btn" href="manav-garg-resume.pdf" download>Download résumé (PDF)</a>
       <a class="btn" href="https://github.com/manhashed" rel="me">GitHub</a>
     </div>
@@ -313,7 +347,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="contact" class="contact" aria-labelledby="h-contact"><div class="wrap">
   <h2 id="h-contact">Building something on-chain? Let's talk.</h2>
-  <p>I'm happy to hear about engineering roles, protocol and tokenization work, and audits that need fixing. Email is the quickest way to reach me.</p>
+  <p>I'm happy to hear about engineering roles, protocol and tokenization work, and smart contract security audits. Email is the quickest way to reach me.</p>
   <div class="mailrow">
     <span class="addr" id="mail">manavgarg650@gmail.com</span>
     <a class="btn primary" href="mailto:manavgarg650@gmail.com">Email me</a>
@@ -350,6 +384,60 @@ const cur=()=>root.dataset.theme||(dark.matches?'dark':'light');
 const label=()=>{const l=cur()==='dark'?'Switch to light theme':'Switch to dark theme';tb.setAttribute('aria-label',l);tb.title=l};
 label();dark.addEventListener('change',label);
 tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch{}label()})})();
+</script>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+
+/* toggle squash */
+const tb=document.getElementById('theme');
+tb.addEventListener('click',()=>{if(reduce)return;tb.classList.remove('squash');void tb.offsetWidth;tb.classList.add('squash')});
+tb.addEventListener('animationend',()=>tb.classList.remove('squash'));
+
+/* pill glide along the nav, following hover and the section in view */
+const ul=document.querySelector('header.bar nav ul'),links=[...ul.querySelectorAll('a')],pill=document.createElement('span');
+pill.className='pill';pill.setAttribute('aria-hidden','true');ul.prepend(pill);
+let active=null;
+const to=a=>{if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px';
+  pill.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`};
+links.forEach(a=>{a.addEventListener('pointerenter',()=>to(a));a.addEventListener('focus',()=>to(a))});
+ul.addEventListener('pointerleave',()=>to(active));ul.addEventListener('focusout',()=>to(active));
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+  links.forEach(l=>{l.classList.toggle('on',l===a);if(l===a)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});active=a;to(a)}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x));
+addEventListener('resize',()=>to(active));
+
+/* origin-aware mobile menu */
+const bar=document.querySelector('header.bar'),mb=document.getElementById('menu'),nav=bar.querySelector('nav');
+mb.addEventListener('click',()=>{const o=!bar.classList.contains('open');const m=mb.getBoundingClientRect(),h=bar.getBoundingClientRect();
+  nav.style.setProperty('--ox',(m.left+m.width/2-h.left)+'px');bar.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){bar.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'}});
+
+/* magnetic button */
+if(fine&&!reduce)document.querySelectorAll('.mag').forEach(b=>{
+  b.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';
+  addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    const near=Math.abs(dx)<r.width/2+50&&Math.abs(dy)<r.height/2+40;
+    b.style.transform=near?`translate(${(dx*.2).toFixed(1)}px,${(dy*.3).toFixed(1)}px)`:''},{passive:true})});
+
+/* velocity tilt on the project cards */
+if(fine&&!reduce)document.querySelectorAll('.repo').forEach(c=>{
+  let vx=0,vy=0,rx=0,ry=0,lx=null,ly=null,lt=0,raf=0;
+  const tick=()=>{rx+=(vy-rx)*.14;ry+=(vx-ry)*.14;vx*=.86;vy*=.86;
+    c.style.transform=`perspective(700px) rotateX(${(-rx).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    if(Math.abs(rx)+Math.abs(ry)+Math.abs(vx)+Math.abs(vy)>.02)raf=requestAnimationFrame(tick);else{raf=0;c.style.transform=''}};
+  c.addEventListener('pointermove',e=>{const t=e.timeStamp;if(lx!==null&&t>lt){const dt=t-lt;
+      vx=Math.max(-7,Math.min(7,(e.clientX-lx)/dt*4));vy=Math.max(-7,Math.min(7,(e.clientY-ly)/dt*4))}
+    lx=e.clientX;ly=e.clientY;lt=t;if(!raf)raf=requestAnimationFrame(tick)});
+  c.addEventListener('pointerleave',()=>{lx=null;vx=vy=0})});
+
+/* button to progress on Copy address */
+const cp=document.getElementById('copy'),note=document.getElementById('copied');
+cp.addEventListener('click',()=>{cp.classList.remove('done');cp.classList.add('prog');
+  setTimeout(()=>{cp.classList.remove('prog');if(note.textContent.startsWith('Copied')){cp.textContent='Copied';if(!reduce)cp.classList.add('done');
+    setTimeout(()=>{cp.textContent='Copy address';cp.classList.remove('done')},1800)}},reduce?0:500)});
+})();
 </script>
 </body>
 </html>
