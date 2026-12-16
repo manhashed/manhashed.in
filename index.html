@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Manav Garg","url":"https://manhashed.in/","jobTitle":"Lead Blockchain & Backend Engineer","worksFor":{"@type":"Organization","name":"Cairros Capital"},"email":"mailto:manavgarg650@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"knowsAbout":["Solidity","ERC-3643","ERC-4626","ERC-4337","Tokenization","Real-world assets","DeFi","Smart contract security","Account abstraction","NestJS","AWS","Terraform"],"sameAs":["https://github.com/manhashed","https://linkedin.com/in/manhashed","https://x.com/manhashed","https://t.me/manhashed"],"description":"Blockchain engineer who builds tokenized securities, DeFi vaults and wallets, and the backends that run them.","alumniOf":{"@type":"CollegeOrUniversity","name":"Chandigarh University"},"mainEntityOfPage":"https://manhashed.in/"}
+{"@context":"https://schema.org","@type":"Person","name":"Manav Garg","url":"https://manhashed.in/","jobTitle":"Lead Blockchain & Backend Engineer","worksFor":{"@type":"Organization","name":"Cairros Capital"},"email":"mailto:manavgarg650@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"knowsAbout":["Solidity","ERC-3643","ERC-4626","ERC-4337","Tokenization","Real-world assets","DeFi","Smart contract security","Account abstraction","NestJS","AWS","Terraform","CI/CD","Docker","Kubernetes","Solana"],"sameAs":["https://github.com/manhashed","https://linkedin.com/in/manhashed","https://x.com/manhashed","https://t.me/manhashed"],"description":"Blockchain engineer who builds tokenized securities, DeFi vaults and wallets, and the backends that run them.","alumniOf":{"@type":"CollegeOrUniversity","name":"Chandigarh University"},"mainEntityOfPage":"https://manhashed.in/"}
 </script>
 <style>
 :root{
@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li><b>1,700+ commits</b><p><b>Issuant OS.</b> Lead engineer of a platform for issuing tokenized securities: ERC-3643 contracts and a NestJS backend covering deal structuring, investor verification, on-chain issuance and reconciliation.</p></li>
     <li><b>$25M+ TVL</b><p>Multi-chain ERC-4626 vaults with AI-driven rebalancing across Ethereum, Base and Hyperliquid (HyperEVM and HyperCore).</p></li>
     <li><b>$8.5M raised</b><p>Tokenomics, vesting and multi-chain distribution for the $TMAI token, bought by more than 3,000 investors.</p></li>
-    <li><b>36 of 36 fixed</b><p>Every finding from CertiK's audit of the CalmSync contract suite, fixed and closed.</p></li>
+    <li><b>7+ audits</b><p>Led smart contract security through 7+ audits and audit competitions with Spearbit, CertiK, Hacken, QuillAudits and Immunefi, taking every critical and high to a clean close before mainnet.</p></li>
     <li><b>50+ protocols</b><p>Technical due diligence for institutional investors. No critical issue reached production on any launch I audited.</p></li>
   </ul>
 </div></section>
@@ -215,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul>
         <li>Designed the ERC-3643 contract system on T-REX 4.1.6 and ONCHAINID, with per-issuer role managers, upgrade gates, timelocks and per-tranche offering managers. Deployed on Base.</li>
         <li>Built a schema-driven deal engine: each offering is a governed JSON document whose hash is written on-chain, and a reconciliation job checks that deployed state matches what was approved.</li>
-        <li>Built the whole backend and the Issuant Terminal: a NestJS monorepo on AWS ECS Fargate with MongoDB Atlas, Auth0 and Persona KYC, signing keys in AWS KMS, BitGo custody and Terraform infrastructure.</li>
+        <li>Built the whole backend and the Issuant Terminal: a NestJS monorepo on AWS (EC2 and ECR today, designed for ECS Fargate) with MongoDB Atlas, Auth0 and Persona KYC, signing keys in AWS KMS, BitGo custody, Terraform infrastructure and GitLab CI/CD.</li>
         <li>Shipped OpenAPI issuer, investor and platform APIs, and opt-in recovery of stolen wallets approved by a 2-of-3 Safe.</li>
       </ul>
     </article>
@@ -223,7 +223,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="role-head"><h3>Brainwave Science &amp; Basil Health <span>Blockchain Expert &amp; Developer</span></h3><span class="when">Mar 2026 – now</span></div>
       <ul>
         <li>Took two token ecosystems to Polygon mainnet: BWS, a 1B-supply ERC-20 with gasless approvals and a US-transfer restriction, and an ERC-3643 equity token for 10% of Basil Health held through a BVI SPV.</li>
-        <li>Built the CalmSync stack (compliance, 10+ vesting pools, a spending router, EIP-712 rewards with Chainlink Automation, NFTs and timelocked governance) and fixed every CertiK finding.</li>
+        <li>Built the CalmSync stack (compliance, 10+ vesting pools, a spending router, EIP-712 rewards with Chainlink Automation, NFTs and timelocked governance) and led its CertiK audit to a clean close, with all 36 findings resolved.</li>
         <li>Built BrainID, a browser-extension wallet with no seed phrase that logs every access on-chain, and a MetaMask fork that signs in with it. Prototyped ERC-4337 smart accounts with guardian recovery.</li>
       </ul>
     </article>
@@ -285,25 +285,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="security" aria-labelledby="h-sec"><div class="wrap sec">
-  <div><h2 id="h-sec">Security</h2><p class="sec-intro">Audits I have taken to a clean close.</p></div>
+  <div><h2 id="h-sec">Security</h2><p class="sec-intro">7+ audits and audit competitions, each taken to a clean close.</p></div>
   <div>
     <div class="audits">
-      <div class="audit"><h3>CertiK</h3><p>All 36 findings fixed on CalmSync: snapshot-voting checkpoints, sender KYC enforcement, router allowlists and EIP-712 spend signatures.</p></div>
+      <div class="audit"><h3>CertiK</h3><p>Led the CalmSync audit, all 36 findings resolved: snapshot-voting checkpoints, sender KYC enforcement, router allowlists and EIP-712 spend signatures.</p></div>
       <div class="audit"><h3>Hacken and QuillAudits</h3><p>50+ findings resolved before mainnet across Token Metrics vaults, staking and launchpad contracts.</p></div>
       <div class="audit"><h3>Immunefi</h3><p>Ran the bug bounty programme for Token Metrics contracts after launch.</p></div>
     </div>
-    <p class="tools">Testing with Foundry invariant and fuzz runs, Slither, Echidna, Mythril and Woke. Monitoring with Tenderly, Forta and Hypernative.</p>
+    <p class="tools">Also reviewed with Spearbit. Testing with Foundry invariant and fuzz runs, Slither, Echidna, Mythril and Woke. Monitoring with Tenderly, Forta and Hypernative.</p>
   </div>
 </div></section>
 
 <section id="skills" aria-labelledby="h-skills"><div class="wrap sec">
   <div><h2 id="h-skills">Toolchain</h2></div>
   <dl class="skills">
-    <dt>Languages</dt><dd>Solidity, Python, TypeScript, JavaScript, Rust</dd>
-    <dt>Contracts</dt><dd>Foundry, Hardhat, OpenZeppelin v5, Viem, Ethers.js</dd>
+    <dt>Languages</dt><dd>Solidity, Python, TypeScript, JavaScript, Rust, SQL</dd>
+    <dt>Contracts</dt><dd>Foundry, Hardhat, OpenZeppelin v5, Viem, Ethers.js, Anchor (Solana)</dd>
     <dt>Standards</dt><dd>ERC-3643 and ONCHAINID, ERC-4626, ERC-4337, ERC-6492, EIP-712, EIP-2612, ERC-8004, ERC-721 and 1155</dd>
     <dt>RWA and compliance</dt><dd>Reg D and Reg S structures, SPV issuance, identity registries, Persona KYC, transfer rules, forced transfer and recovery</dd>
-    <dt>Backend and cloud</dt><dd>NestJS, Node.js, MongoDB Atlas, Auth0, AWS (ECS Fargate, KMS, Lambda), Terraform, Docker, Kubernetes</dd>
+    <dt>Backend</dt><dd>NestJS, Node.js, Express, FastAPI, Nx, MongoDB Atlas, PostgreSQL, Prisma, Auth0, OpenAPI; Jest, Vitest, pytest</dd>
+    <dt>Cloud and DevOps</dt><dd>AWS (EC2, ECS Fargate, ECR, Lambda, VPC, Route 53, S3, SQS, KMS, Secrets Manager, SES, IAM, GuardDuty), Terraform, Docker, Kubernetes, GCP, GitLab CI/CD, GitHub Actions</dd>
+    <dt>Frontend and AI</dt><dd>React, Next.js, Vite, Tailwind CSS; ElizaOS agents, OpenAI API</dd>
     <dt>Wallets and infra</dt><dd>Safe, BitGo, Fireblocks, Turnkey, Privy, Circle Modular Wallets, Chainlink Automation, Axelar, LiFi, The Graph</dd>
     <dt>Education</dt><dd>B.E. Computer Science (AI and ML), Chandigarh University. Web3 Degree, Alchemy University (2022)</dd>
   </dl>
